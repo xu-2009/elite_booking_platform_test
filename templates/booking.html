@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking - PrestigeBook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="{{ url_for('index') }}" class="brand">PrestigeBook</a>
+            <nav class="main-nav">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('services_page') }}">Services</a>
+                <a href="{{ url_for('staff') }}">Team</a>
+                <a href="{{ url_for('booking') }}" class="active">Booking</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('faq') }}">FAQ</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container booking-layout">
+            <div>
+                <div class="section-heading left-align">
+                    <span class="eyebrow">Reserve Your Experience</span>
+                    <h1>Book your premium service</h1>
+                    <p class="section-text">Choose a service, select your preferred specialist, and confirm your preferred date and time.</p>
+                </div>
+
+                {% if error %}
+                <div class="alert alert-error">{{ error }}</div>
+                {% endif %}
+
+                <form method="post" class="card form-card">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="full_name">Full Name *</label>
+                            <input type="text" id="full_name" name="full_name" value="{{ form_data.full_name }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" value="{{ form_data.email }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="text" id="phone" name="phone" value="{{ form_data.phone }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service *</label>
+                            <select id="service" name="service">
+                                <option value="">Select a service</option>
+                                {% for service in services %}
+                                <option value="{{ service.title }}" {% if form_data.service == service.title %}selected{% endif %}>{{ service.title }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="staff_preference">Staff Preference</label>
+                            <select id="staff_preference" name="staff_preference">
+                                <option value="">No preference</option>
+                                {% for member in staff_members %}
+                                <option value="{{ member.name }}" {% if form_data.staff_preference == member.name %}selected{% endif %}>{{ member.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking_date">Booking Date *</label>
+                            <input type="date" id="booking_date" name="booking_date" value="{{ form_data.booking_date }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="booking_time">Booking Time *</label>
+                            <input type="time" id="booking_time" name="booking_time" value="{{ form_data.booking_time }}">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="notes">Notes</label>
+                            <textarea id="notes" name="notes" rows="5">{{ form_data.notes }}</textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                </form>
+            </div>
+
+            <aside class="card booking-side-panel">
+                <h3>Booking guidance</h3>
+                <ul class="highlight-list">
+                    <li>Required fields are clearly marked to speed up confirmation.</li>
+                    <li>You can pre-fill a service by entering from a service detail page.</li>
+                    <li>Use staff preference if you want to request a specific specialist.</li>
+                    <li>After successful submission, you will see a confirmation summary.</li>
+                </ul>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <p>© 2026 PrestigeBook. Premium booking experiences, beautifully managed.</p>
+            <div class="footer-links">
+                <a href="{{ url_for('services_page') }}">Services</a>
+                <a href="{{ url_for('contact') }}">Support</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

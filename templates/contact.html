@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - PrestigeBook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="{{ url_for('index') }}" class="brand">PrestigeBook</a>
+            <nav class="main-nav">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('services_page') }}">Services</a>
+                <a href="{{ url_for('staff') }}">Team</a>
+                <a href="{{ url_for('booking') }}">Booking</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('faq') }}">FAQ</a>
+                <a href="{{ url_for('contact') }}" class="active">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container contact-layout">
+            <div>
+                <div class="section-heading left-align">
+                    <span class="eyebrow">Contact Us</span>
+                    <h1>Connect with our premium support team</h1>
+                    <p class="section-text">Reach out for booking questions, business inquiries, or service guidance.</p>
+                </div>
+
+                {% if success %}
+                <div class="alert alert-success">{{ success }}</div>
+                {% endif %}
+
+                <form method="post" class="card form-card">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" value="{{ form_data.name }}">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" value="{{ form_data.email }}">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" value="{{ form_data.subject }}">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="6">{{ form_data.message }}</textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+
+            <aside class="card contact-info">
+                <h3>Brand Information</h3>
+                <div class="info-block">
+                    <strong>Address</strong>
+                    <p>18 Westbridge Avenue, Level 6, Central District</p>
+                </div>
+                <div class="info-block">
+                    <strong>Phone</strong>
+                    <p>+1 (555) 820-1488</p>
+                </div>
+                <div class="info-block">
+                    <strong>Email</strong>
+                    <p>hello@prestigebook.com</p>
+                </div>
+                <div class="info-block">
+                    <strong>Business Hours</strong>
+                    <p>Mon - Fri: 9:00 - 19:00<br>Sat: 10:00 - 16:00<br>Sun: By appointment</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <p>© 2026 PrestigeBook. Premium booking experiences, beautifully managed.</p>
+            <div class="footer-links">
+                <a href="{{ url_for('faq') }}">FAQ</a>
+                <a href="{{ url_for('booking') }}">Book Now</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

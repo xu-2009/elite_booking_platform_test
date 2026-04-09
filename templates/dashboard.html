@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - PrestigeBook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-body">
+    <header class="site-header dashboard-header">
+        <div class="container nav-wrap">
+            <a href="{{ url_for('index') }}" class="brand">PrestigeBook Admin</a>
+            <nav class="main-nav">
+                <a href="{{ url_for('dashboard') }}" class="active">Overview</a>
+                <a href="{{ url_for('dashboard_bookings') }}">Bookings</a>
+                <a href="{{ url_for('dashboard_feedback') }}">Feedback</a>
+                <a href="{{ url_for('services_page') }}">Public Site</a>
+                <a href="{{ url_for('contact') }}">Support</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="section dashboard-section">
+        <div class="container">
+            <div class="section-heading left-align">
+                <span class="eyebrow">Management Overview</span>
+                <h1>Premium operations dashboard</h1>
+                <p class="section-text">A unified snapshot of bookings, service performance, and client activity.</p>
+            </div>
+
+            <div class="grid grid-4">
+                <div class="card stat-card">
+                    <span>Total Bookings</span>
+                    <strong>{{ stats.total_bookings }}</strong>
+                </div>
+                <div class="card stat-card">
+                    <span>Pending Requests</span>
+                    <strong>{{ stats.pending_requests }}</strong>
+                </div>
+                <div class="card stat-card">
+                    <span>Completed Sessions</span>
+                    <strong>{{ stats.completed_sessions }}</strong>
+                </div>
+                <div class="card stat-card">
+                    <span>New Feedback</span>
+                    <strong>{{ stats.new_feedback }}</strong>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="panel-header">
+                        <h3>Upcoming Appointments</h3>
+                        <a href="{{ url_for('dashboard_bookings') }}" class="text-link">View all</a>
+                    </div>
+                    <div class="list-table">
+                        {% for item in upcoming_appointments %}
+                        <div class="list-row">
+                            <div>
+                                <strong>{{ item.customer_name }}</strong>
+                                <span>{{ item.service }}</span>
+                            </div>
+                            <div class="right-meta">
+                                <span>{{ item.date }}</span>
+                                <span>{{ item.time }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="panel-header">
+                        <h3>Top Services</h3>
+                        <a href="{{ url_for('services_page') }}" class="text-link">Explore services</a>
+                    </div>
+                    <div class="list-table">
+                        {% for item in top_services %}
+                        <div class="list-row">
+                            <div>
+                                <strong>{{ item.name }}</strong>
+                            </div>
+                            <div class="right-meta">
+                                <span>{{ item.bookings }} bookings</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

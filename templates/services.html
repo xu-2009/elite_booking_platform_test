@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - PrestigeBook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="{{ url_for('index') }}" class="brand">PrestigeBook</a>
+            <nav class="main-nav">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('services_page') }}" class="active">Services</a>
+                <a href="{{ url_for('staff') }}">Team</a>
+                <a href="{{ url_for('booking') }}">Booking</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('faq') }}">FAQ</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container">
+            <div class="section-heading">
+                <span class="eyebrow">Service Catalog</span>
+                <h1>Premium services tailored to modern clients</h1>
+                <p class="section-text">Browse curated services across beauty, wellness, coaching, and consulting.</p>
+            </div>
+
+            <div class="filter-bar card">
+                <span class="filter-label">Categories</span>
+                <div class="filter-chips">
+                    {% for category in categories %}
+                    <span class="chip">{{ category }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="grid grid-3">
+                {% for service in services %}
+                <div class="card service-card">
+                    <div class="tag-row">
+                        <span class="tag">{{ service.category }}</span>
+                        <span class="muted">{{ service.duration }}</span>
+                    </div>
+                    <h3>{{ service.title }}</h3>
+                    <p>{{ service.summary }}</p>
+                    <ul class="mini-list">
+                        <li><strong>Duration:</strong> {{ service.duration }}</li>
+                        <li><strong>Price:</strong> {{ service.price }}</li>
+                        <li><strong>Category:</strong> {{ service.category }}</li>
+                    </ul>
+                    <a href="{{ url_for('service_detail', slug=service.slug) }}" class="btn btn-primary btn-block">View Details</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <p>© 2026 PrestigeBook. Premium booking experiences, beautifully managed.</p>
+            <div class="footer-links">
+                <a href="{{ url_for('booking') }}">Book Now</a>
+                <a href="{{ url_for('staff') }}">Team</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

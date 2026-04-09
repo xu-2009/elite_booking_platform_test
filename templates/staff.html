@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team - PrestigeBook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="{{ url_for('index') }}" class="brand">PrestigeBook</a>
+            <nav class="main-nav">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('services_page') }}">Services</a>
+                <a href="{{ url_for('staff') }}" class="active">Team</a>
+                <a href="{{ url_for('booking') }}">Booking</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('faq') }}">FAQ</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container">
+            <div class="section-heading">
+                <span class="eyebrow">Meet the Specialists</span>
+                <h1>Expert professionals behind every premium experience</h1>
+                <p class="section-text">A multidisciplinary team blending service excellence, trust, and polished client care.</p>
+            </div>
+
+            <div class="grid grid-2">
+                {% for member in staff_members %}
+                <div class="card team-card">
+                    <div class="avatar">{{ member.name[0] }}</div>
+                    <div>
+                        <h3>{{ member.name }}</h3>
+                        <p class="role">{{ member.role }}</p>
+                        <p><strong>Expertise:</strong> {{ member.expertise }}</p>
+                        <p>{{ member.bio }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <p>© 2026 PrestigeBook. Premium booking experiences, beautifully managed.</p>
+            <div class="footer-links">
+                <a href="{{ url_for('booking') }}">Book a Session</a>
+                <a href="{{ url_for('services_page') }}">Browse Services</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

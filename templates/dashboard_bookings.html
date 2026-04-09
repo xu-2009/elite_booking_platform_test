@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Bookings - PrestigeBook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-body">
+    <header class="site-header dashboard-header">
+        <div class="container nav-wrap">
+            <a href="{{ url_for('index') }}" class="brand">PrestigeBook Admin</a>
+            <nav class="main-nav">
+                <a href="{{ url_for('dashboard') }}">Overview</a>
+                <a href="{{ url_for('dashboard_bookings') }}" class="active">Bookings</a>
+                <a href="{{ url_for('dashboard_feedback') }}">Feedback</a>
+                <a href="{{ url_for('services_page') }}">Public Site</a>
+                <a href="{{ url_for('contact') }}">Support</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="section dashboard-section">
+        <div class="container">
+            <div class="section-heading left-align">
+                <span class="eyebrow">Booking Records</span>
+                <h1>Appointment management</h1>
+                <p class="section-text">Review incoming requests, confirmed schedules, and completed sessions.</p>
+            </div>
+
+            <div class="filter-bar card">
+                <span class="filter-label">Filters</span>
+                <div class="filter-chips">
+                    <span class="chip">All Status</span>
+                    <span class="chip">Pending</span>
+                    <span class="chip">Confirmed</span>
+                    <span class="chip">Completed</span>
+                    <span class="chip">This Week</span>
+                </div>
+            </div>
+
+            <div class="card table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer Name</th>
+                            <th>Service</th>
+                            <th>Staff</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td>{{ booking.customer_name }}</td>
+                            <td>{{ booking.service }}</td>
+                            <td>{{ booking.staff }}</td>
+                            <td>{{ booking.date }}</td>
+                            <td>{{ booking.time }}</td>
+                            <td><span class="status status-{{ booking.status|lower }}">{{ booking.status }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

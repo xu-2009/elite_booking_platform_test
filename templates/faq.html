@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - PrestigeBook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="{{ url_for('index') }}" class="brand">PrestigeBook</a>
+            <nav class="main-nav">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('services_page') }}">Services</a>
+                <a href="{{ url_for('staff') }}">Team</a>
+                <a href="{{ url_for('booking') }}">Booking</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('faq') }}" class="active">FAQ</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container narrow">
+            <div class="section-heading">
+                <span class="eyebrow">Frequently Asked Questions</span>
+                <h1>Everything you need before booking</h1>
+            </div>
+
+            <div class="faq-list">
+                {% for item in faqs %}
+                <div class="card faq-item">
+                    <h3>{{ item.question }}</h3>
+                    <p>{{ item.answer }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <p>© 2026 PrestigeBook. Premium booking experiences, beautifully managed.</p>
+            <div class="footer-links">
+                <a href="{{ url_for('booking') }}">Book Now</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

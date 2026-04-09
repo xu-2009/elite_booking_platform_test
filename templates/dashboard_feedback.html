@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Feedback - PrestigeBook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-body">
+    <header class="site-header dashboard-header">
+        <div class="container nav-wrap">
+            <a href="{{ url_for('index') }}" class="brand">PrestigeBook Admin</a>
+            <nav class="main-nav">
+                <a href="{{ url_for('dashboard') }}">Overview</a>
+                <a href="{{ url_for('dashboard_bookings') }}">Bookings</a>
+                <a href="{{ url_for('dashboard_feedback') }}" class="active">Feedback</a>
+                <a href="{{ url_for('services_page') }}">Public Site</a>
+                <a href="{{ url_for('contact') }}">Support</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="section dashboard-section">
+        <div class="container">
+            <div class="section-heading left-align">
+                <span class="eyebrow">Client Feedback</span>
+                <h1>User satisfaction insights</h1>
+                <p class="section-text">Monitor service quality and customer experience through structured feedback.</p>
+            </div>
+
+            <div class="grid grid-2">
+                {% for item in feedback_list %}
+                <div class="card feedback-card">
+                    <div class="feedback-head">
+                        <div>
+                            <h3>{{ item.username }}</h3>
+                            <p class="muted">{{ item.service }}</p>
+                        </div>
+                        <div class="rating">{{ item.rating }}/5</div>
+                    </div>
+                    <p>{{ item.content }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</body>
+</html>

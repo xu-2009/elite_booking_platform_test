@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Service Booking Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="{{ url_for('index') }}" class="brand">PrestigeBook</a>
+            <nav class="main-nav">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('services_page') }}">Services</a>
+                <a href="{{ url_for('staff') }}">Team</a>
+                <a href="{{ url_for('booking') }}">Booking</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('faq') }}">FAQ</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <span class="eyebrow">Premium Service Booking Platform</span>
+                    <h1>Book Premium Services With Confidence</h1>
+                    <p>Seamless booking, trusted specialists, and a refined customer experience</p>
+                    <div class="hero-actions">
+                        <a href="{{ url_for('services_page') }}" class="btn btn-primary">Explore Services</a>
+                        <a href="{{ url_for('booking') }}" class="btn btn-secondary">Book Now</a>
+                    </div>
+                </div>
+                <div class="hero-panel card">
+                    <h3>Trusted by modern clients</h3>
+                    <p>Designed for premium experiences across beauty, wellness, coaching, and consulting.</p>
+                    <div class="stat-stack">
+                        <div>
+                            <strong>248+</strong>
+                            <span>Bookings Managed</span>
+                        </div>
+                        <div>
+                            <strong>4.9/5</strong>
+                            <span>Client Satisfaction</span>
+                        </div>
+                        <div>
+                            <strong>12</strong>
+                            <span>New Feedback This Week</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Why clients choose us</span>
+                    <h2>Premium standards at every step</h2>
+                </div>
+                <div class="grid grid-4">
+                    <div class="card feature-card">
+                        <h3>Verified Experts</h3>
+                        <p>Work with trusted professionals selected for expertise, consistency, and client care.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <h3>Instant Booking</h3>
+                        <p>Book premium services quickly with a clean flow and a polished confirmation process.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <h3>Transparent Pricing</h3>
+                        <p>Every service includes clear duration, pricing, and expectations before you book.</p>
+                    </div>
+                    <div class="card feature-card">
+                        <h3>Premium Support</h3>
+                        <p>Enjoy a high-touch support experience designed to feel thoughtful and professional.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section alt-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">Popular Services</span>
+                    <h2>Explore our most requested experiences</h2>
+                </div>
+                <div class="grid grid-3">
+                    {% for service in popular_services %}
+                    <div class="card service-card">
+                        <div class="tag-row">
+                            <span class="tag">{{ service.category }}</span>
+                            <span class="muted">{{ service.duration }}</span>
+                        </div>
+                        <h3>{{ service.title }}</h3>
+                        <p>{{ service.summary }}</p>
+                        <div class="card-footer">
+                            <strong>{{ service.price }}</strong>
+                            <a class="text-link" href="{{ url_for('service_detail', slug=service.slug) }}">View details</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <p>© 2026 PrestigeBook. Premium booking experiences, beautifully managed.</p>
+            <div class="footer-links">
+                <a href="{{ url_for('services_page') }}">Services</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

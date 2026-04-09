@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ service.title }} - PrestigeBook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="{{ url_for('index') }}" class="brand">PrestigeBook</a>
+            <nav class="main-nav">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('services_page') }}" class="active">Services</a>
+                <a href="{{ url_for('staff') }}">Team</a>
+                <a href="{{ url_for('booking') }}">Booking</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('faq') }}">FAQ</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container detail-layout">
+            <div class="detail-main">
+                <span class="eyebrow">{{ service.category }}</span>
+                <h1>{{ service.title }}</h1>
+                <p class="lead">{{ service.description }}</p>
+
+                <div class="card">
+                    <h3>Service Highlights</h3>
+                    <ul class="highlight-list">
+                        {% for item in service.highlights %}
+                        <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="detail-meta-grid">
+                    <div class="card info-card">
+                        <h4>Duration</h4>
+                        <p>{{ service.duration }}</p>
+                    </div>
+                    <div class="card info-card">
+                        <h4>Price</h4>
+                        <p>{{ service.price }}</p>
+                    </div>
+                    <div class="card info-card span-2">
+                        <h4>Ideal For</h4>
+                        <p>{{ service.audience }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="detail-sidebar card">
+                <h3>Ready to book?</h3>
+                <p>Reserve your session with our premium booking flow and receive instant confirmation details.</p>
+                <a href="{{ url_for('booking', service=service.title) }}" class="btn btn-primary btn-block">Book This Service</a>
+                <a href="{{ url_for('services_page') }}" class="btn btn-secondary btn-block">Back to Services</a>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <p>© 2026 PrestigeBook. Premium booking experiences, beautifully managed.</p>
+            <div class="footer-links">
+                <a href="{{ url_for('booking', service=service.title) }}">Book Now</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

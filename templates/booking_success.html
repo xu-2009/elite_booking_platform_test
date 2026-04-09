@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - PrestigeBook</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a href="{{ url_for('index') }}" class="brand">PrestigeBook</a>
+            <nav class="main-nav">
+                <a href="{{ url_for('index') }}">Home</a>
+                <a href="{{ url_for('services_page') }}">Services</a>
+                <a href="{{ url_for('staff') }}">Team</a>
+                <a href="{{ url_for('booking') }}" class="active">Booking</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('faq') }}">FAQ</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container narrow">
+            <div class="success-panel card">
+                <div class="success-icon">✓</div>
+                <span class="eyebrow">Booking Confirmed</span>
+                <h1>Thank you, {{ full_name }}</h1>
+                <p>Your premium service request has been successfully submitted.</p>
+
+                <div class="confirmation-box">
+                    <div><strong>Service:</strong> {{ service }}</div>
+                    <div><strong>Date:</strong> {{ booking_date }}</div>
+                    <div><strong>Time:</strong> {{ booking_time }}</div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="{{ url_for('index') }}" class="btn btn-primary">Return Home</a>
+                    <a href="{{ url_for('services_page') }}" class="btn btn-secondary">View More Services</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <p>© 2026 PrestigeBook. Premium booking experiences, beautifully managed.</p>
+            <div class="footer-links">
+                <a href="{{ url_for('booking') }}">New Booking</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
